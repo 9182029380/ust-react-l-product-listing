@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import ProductList from "./components/ProductList";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+    return (
+        <div className="app">
+            <header className="header">
+                <h1>ElectroMart — Product Catalog</h1>
+                <p className="sub">Fetches 100 products from a fake API with search, filters & pagination</p>
+            </header>
+
+            <main className="main">
+                <ProductList />
+            </main>
+
+            <footer className="footer">
+                <small>Demo app • Fake product data from DummyJSON</small>
+            </footer>
+        </div>
+    );
 }
-
-export default App;

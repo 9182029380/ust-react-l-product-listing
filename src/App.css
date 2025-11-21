@@ -1,38 +1,97 @@
-.App {
-  text-align: center;
+:root{
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --muted: #666;
+    --accent: #1e88e5;
+    --danger: #d9534f;
+    --border: #e6e9ef;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+*{box-sizing: border-box;}
+body, html, #root { height: 100%; margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); color: #222; }
+
+.app { max-width: 1200px; margin: 24px auto; padding: 16px; }
+
+.header { text-align: center; margin-bottom: 18px; }
+.header h1 { margin: 0; font-size: 28px; letter-spacing: -0.4px; }
+.sub { margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+.main { min-height: 60vh; }
+
+.product-list-container { background: transparent; padding: 8px; }
+
+.filters { margin-bottom: 12px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+.filter-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+.search { flex: 1 1 280px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:14px; }
+.filters select, .filters input[type="number"] { padding:9px 10px; border-radius:8px; border:1px solid var(--border); font-size:14px; }
+
+.price-inputs { display:flex; gap:6px; }
+.price-inputs input { width:100px; }
+
+.status { padding:12px; text-align:center; color:var(--muted); }
+.status.error { color: var(--danger); }
+
+.results-info { display:flex; justify-content:space-between; align-items:center; margin:8px 4px;color:var(--muted); font-size:13px; }
+
+.grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap:16px;
+    margin-top:12px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Card */
+.card {
+    background: var(--card);
+    border-radius:12px;
+    box-shadow: 0 6px 14px rgba(22,30,46,0.06);
+    overflow: hidden;
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--border);
+    transition: transform .14s ease;
+}
+.card:hover { transform: translateY(-6px); }
+
+.card-image {
+    height:140px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(180deg, #fafafa, #f3f6fb);
+}
+.card-image img { max-width:100%; max-height:140px; object-fit:contain; display:block; }
+
+.placeholder {
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--muted);
+    font-weight:600;
+    font-size:14px;
+    padding:8px;
+    text-align:center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+.card-body { padding:12px 12px 14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.card-title { margin:0; font-size:15px; line-height:1.1; }
+.meta { display:flex; gap:8px; font-size:12px; color:var(--muted); }
+.desc { margin:0; color:#444; font-size:13px; }
 
-.App-link {
-  color: #61dafb;
-}
+.card-footer { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+.price { font-weight:700; color: #111; }
+.rating { background: #f1f9ff; padding:4px 8px; border-radius:6px; font-size:13px; color:var(--accent); }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* Pagination */
+.pagination { display:flex; gap:8px; justify-content:center; align-items:center; margin-top:16px; flex-wrap:wrap; }
+.page-btn, .page-num { padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--card); cursor:pointer; }
+.page-btn[disabled], .page-num[disabled] { opacity:0.5; cursor:default; }
+.page-num.active { background: var(--accent); color: white; border-color: rgba(0,0,0,0.06); }
+
+.dots { font-size:20px; color:var(--muted); }
+
+/* footer */
+.footer { margin-top:28px; text-align:center; color:var(--muted); font-size:13px; }
